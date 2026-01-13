@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>路径修复工具</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        pre { background: #f5f5f5; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h2>自动修复GitHub Pages路径问题</h2>
+    <p>复制以下代码替换你的index.html：</p>
+    <pre id="fixed-code"></pre>
+    <script>
+        // 获取当前页面的基础路径
+        const basePath = window.location.pathname
+            .replace('/index.html', '')
+            .replace(/\/[^\/]*$/, '');
+        
+        const fixedHTML = `&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Determinant Simulator&lt;/title&gt;
+    &lt;link rel="stylesheet" href="<span class="hljs-subst">${basePath}</span>/styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id="simulation-container"&gt;
+        &lt;h1&gt;Loading Determinant Simulator...&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;script src="<span class="hljs-subst">${basePath}</span>/script.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;`;
+        
+        document.getElementById('fixed-code').textContent = fixedHTML;
+    </script>
+</body>
+</html>
